@@ -1,0 +1,386 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ParkSys — app.css
+   Tailwind CSS v4  +  Flowbite v3  +  simple-datatables v9
+   ═══════════════════════════════════════════════════════════════════════════
+
+   Tailwind v4 syntax notes:
+     • @import 'tailwindcss'          → replaces @tailwind base/components/utilities
+     • @import "flowbite/src/..."     → Flowbite v3 theme tokens
+     • @plugin "flowbite/plugin"      → registers Flowbite Tailwind plugin
+     • @source "..."                  → tells Tailwind which files to scan for classes
+     • @theme { }                     → replaces tailwind.config.js theme section
+     • NO postcss.config.js needed    → handled by @tailwindcss/vite Vite plugin
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Tailwind v4 core */
+@import 'tailwindcss';
+
+/* 2. Flowbite v3 theme tokens (must come before @plugin) */
+@import "flowbite/src/themes/default";
+
+/* 3. Flowbite plugin (registers components + utilities) */
+@plugin "flowbite/plugin";
+
+/* 4. Tell Tailwind where to scan for class names */
+@source "../../node_modules/flowbite";
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* 5. Font theme token */
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+                 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* 6. simple-datatables base styles — must come AFTER Tailwind so our
+      overrides below have higher specificity                            */
+@import 'simple-datatables/dist/style.css';
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   simple-datatables → Flowbite visual overrides
+   These class names are injected into the DOM by simple-datatables.
+   We restyle them to match Flowbite's look.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Outer wrapper ────────────────────────────────────────────────────────── */
+.datatable-wrapper {
+    width: 100%;
+}
+
+/* ── Top bar (search input + per-page selector) ───────────────────────────── */
+.datatable-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-gray-200, #e5e7eb);
+    background-color: var(--color-white, #fff);
+}
+
+@media (prefers-color-scheme: dark) {
+    .datatable-top {
+        border-color: var(--color-gray-700, #374151);
+        background-color: var(--color-gray-800, #1f2937);
+    }
+}
+
+@media (min-width: 768px) {
+    .datatable-top { flex-direction: row; }
+    .datatable-search { width: 18rem; }
+}
+
+/* Search wrapper */
+.datatable-search {
+    width: 100%;
+}
+
+/* Search <input> */
+.datatable-input {
+    width: 100%;
+    background-color: var(--color-gray-50, #f9fafb);
+    border: 1px solid var(--color-gray-300, #d1d5db);
+    color: var(--color-gray-900, #111827);
+    font-size: 0.875rem;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.datatable-input:focus {
+    border-color: var(--color-blue-500, #3b82f6);
+    box-shadow: 0 0 0 2px rgb(59 130 246 / 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+    .datatable-input {
+        background-color: var(--color-gray-700, #374151);
+        border-color: var(--color-gray-600, #4b5563);
+        color: var(--color-white, #fff);
+    }
+    .datatable-input::placeholder { color: var(--color-gray-400, #9ca3af); }
+}
+
+/* Per-page label + select wrapper */
+.datatable-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    color: var(--color-gray-700, #374151);
+}
+
+@media (prefers-color-scheme: dark) {
+    .datatable-dropdown { color: var(--color-gray-300, #d1d5db); }
+}
+
+/* Per-page <select> */
+.datatable-selector {
+    background-color: var(--color-gray-50, #f9fafb);
+    border: 1px solid var(--color-gray-300, #d1d5db);
+    color: var(--color-gray-900, #111827);
+    font-size: 0.875rem;
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    .datatable-selector {
+        background-color: var(--color-gray-700, #374151);
+        border-color: var(--color-gray-600, #4b5563);
+        color: var(--color-white, #fff);
+    }
+}
+
+/* ── Table container ──────────────────────────────────────────────────────── */
+.datatable-container {
+    overflow-x: auto;
+}
+
+/* The <table> */
+.datatable-table {
+    width: 100%;
+    font-size: 0.875rem;
+    text-align: left;
+    color: var(--color-gray-500, #6b7280);
+}
+
+@media (prefers-color-scheme: dark) {
+    .datatable-table { color: var(--color-gray-400, #9ca3af); }
+}
+
+/* <thead> */
+.datatable-table thead tr {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background-color: var(--color-gray-50, #f9fafb);
+    color: var(--color-gray-700, #374151);
+}
+
+@media (prefers-color-scheme: dark) {
+    .datatable-table thead tr {
+        background-color: var(--color-gray-700, #374151);
+        color: var(--color-gray-400, #9ca3af);
+    }
+}
+
+/* <th> */
+.datatable-table th {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+/* ── Sort indicators ──────────────────────────────────────────────────────── */
+/*
+   simple-datatables v9 wraps th content in a <button class="datatable-sorter">.
+   We add the arrow after that button. The ascending/descending class is on <th>.
+*/
+.datatable-table th .datatable-sorter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-transform: inherit;
+    letter-spacing: inherit;
+}
+
+.datatable-table th.datatable-ascending  .datatable-sorter::after {
+    content: ' ↑';
+    color: var(--color-blue-500, #3b82f6);
+    font-size: 0.75rem;
+}
+
+.datatable-table th.datatable-descending .datatable-sorter::after {
+    content: ' ↓';
+    color: var(--color-blue-500, #3b82f6);
+    font-size: 0.75rem;
+}
+
+/* <tbody> rows */
+.datatable-table tbody tr {
+    border-bottom: 1px solid var(--color-gray-100, #f3f4f6);
+    transition: background-color 0.1s;
+}
+
+.datatable-table tbody tr:hover {
+    background-color: var(--color-gray-50, #f9fafb);
+}
+
+@media (prefers-color-scheme: dark) {
+    .datatable-table tbody tr {
+        border-color: var(--color-gray-700, #374151);
+    }
+    .datatable-table tbody tr:hover {
+        background-color: var(--color-gray-700, #374151);
+    }
+}
+
+/* <td> */
+.datatable-table td {
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+}
+
+/* Empty-state */
+.datatable-empty {
+    padding: 2.5rem 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-gray-400, #9ca3af);
+}
+
+/* ── Bottom bar (info + pagination) ──────────────────────────────────────── */
+.datatable-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-white, #fff);
+}
+
+@media (prefers-color-scheme: dark) {
+    .datatable-bottom { background-color: var(--color-gray-800, #1f2937); }
+}
+
+@media (min-width: 768px) {
+    .datatable-bottom { flex-direction: row; }
+}
+
+/* Info text */
+.datatable-info {
+    font-size: 0.875rem;
+    color: var(--color-gray-500, #6b7280);
+}
+
+@media (prefers-color-scheme: dark) {
+    .datatable-info { color: var(--color-gray-400, #9ca3af); }
+}
+
+/* ── Pagination ───────────────────────────────────────────────────────────── */
+.datatable-pagination {
+    display: flex;
+    align-items: center;
+}
+
+.datatable-pagination ul {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    height: 2rem;
+    margin-inline-start: -1px; /* -space-x-px */
+}
+
+/* Every page button / anchor */
+.datatable-pagination li a,
+.datatable-pagination li button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.75rem;
+    height: 2rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    color: var(--color-gray-500, #6b7280);
+    background-color: var(--color-white, #fff);
+    border: 1px solid var(--color-gray-300, #d1d5db);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.1s, color 0.1s;
+}
+
+.datatable-pagination li a:hover,
+.datatable-pagination li button:hover {
+    background-color: var(--color-gray-100, #f3f4f6);
+    color: var(--color-gray-700, #374151);
+}
+
+@media (prefers-color-scheme: dark) {
+    .datatable-pagination li a,
+    .datatable-pagination li button {
+        background-color: var(--color-gray-800, #1f2937);
+        border-color: var(--color-gray-700, #374151);
+        color: var(--color-gray-400, #9ca3af);
+    }
+    .datatable-pagination li a:hover,
+    .datatable-pagination li button:hover {
+        background-color: var(--color-gray-700, #374151);
+        color: var(--color-white, #fff);
+    }
+}
+
+/* Rounded first/last */
+.datatable-pagination li:first-child a,
+.datatable-pagination li:first-child button {
+    border-start-start-radius: 0.5rem;
+    border-end-start-radius: 0.5rem;
+}
+
+.datatable-pagination li:last-child a,
+.datatable-pagination li:last-child button {
+    border-start-end-radius: 0.5rem;
+    border-end-end-radius: 0.5rem;
+}
+
+/* Active page */
+.datatable-pagination li.datatable-active a,
+.datatable-pagination li.datatable-active button {
+    z-index: 10;
+    color: var(--color-blue-600, #2563eb);
+    border-color: var(--color-blue-300, #93c5fd);
+    background-color: var(--color-blue-50, #eff6ff);
+}
+
+.datatable-pagination li.datatable-active a:hover,
+.datatable-pagination li.datatable-active button:hover {
+    background-color: var(--color-blue-100, #dbeafe);
+    color: var(--color-blue-700, #1d4ed8);
+}
+
+@media (prefers-color-scheme: dark) {
+    .datatable-pagination li.datatable-active a,
+    .datatable-pagination li.datatable-active button {
+        border-color: var(--color-gray-700, #374151);
+        background-color: var(--color-gray-700, #374151);
+        color: var(--color-white, #fff);
+    }
+}
+
+/* Disabled (first/last page arrows) */
+.datatable-pagination li.datatable-disabled a,
+.datatable-pagination li.datatable-disabled button {
+    color: var(--color-gray-300, #d1d5db);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.datatable-pagination li.datatable-disabled a:hover,
+.datatable-pagination li.datatable-disabled button:hover {
+    background-color: var(--color-white, #fff);
+}
+
+@media (prefers-color-scheme: dark) {
+    .datatable-pagination li.datatable-disabled a,
+    .datatable-pagination li.datatable-disabled button {
+        color: var(--color-gray-600, #4b5563);
+    }
+    .datatable-pagination li.datatable-disabled a:hover,
+    .datatable-pagination li.datatable-disabled button:hover {
+        background-color: var(--color-gray-800, #1f2937);
+    }
+}
